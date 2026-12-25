@@ -23,7 +23,9 @@ export const useFilter = () => {
       !query?.match(/^[0-9]{3}-?[0-9]{1,4}$/)
     ) {
       TownFiles.forEach((file) => {
-        downloadedTownFiles.includes(file) || downloadTowns(dispatch, file);
+        if (!downloadedTownFiles.includes(file)) {
+          downloadTowns(dispatch, file);
+        }
       });
     }
     dispatch({ type: "FILTER_KEN_ALL", payload: condition });
